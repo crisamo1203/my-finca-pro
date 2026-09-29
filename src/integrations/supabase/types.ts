@@ -14,16 +14,193 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      animales: {
+        Row: {
+          codigo: string
+          created_at: string
+          created_by: string | null
+          especie: string
+          estado: string
+          fecha_nacimiento: string | null
+          id: string
+          lote_id: string | null
+          nombre: string | null
+          peso_actual: number | null
+          predio_id: string | null
+          propietario: string | null
+          raza: string | null
+          sexo: string | null
+        }
+        Insert: {
+          codigo: string
+          created_at?: string
+          created_by?: string | null
+          especie?: string
+          estado?: string
+          fecha_nacimiento?: string | null
+          id?: string
+          lote_id?: string | null
+          nombre?: string | null
+          peso_actual?: number | null
+          predio_id?: string | null
+          propietario?: string | null
+          raza?: string | null
+          sexo?: string | null
+        }
+        Update: {
+          codigo?: string
+          created_at?: string
+          created_by?: string | null
+          especie?: string
+          estado?: string
+          fecha_nacimiento?: string | null
+          id?: string
+          lote_id?: string | null
+          nombre?: string | null
+          peso_actual?: number | null
+          predio_id?: string | null
+          propietario?: string | null
+          raza?: string | null
+          sexo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "animales_lote_id_fkey"
+            columns: ["lote_id"]
+            isOneToOne: false
+            referencedRelation: "lotes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "animales_predio_id_fkey"
+            columns: ["predio_id"]
+            isOneToOne: false
+            referencedRelation: "predios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lotes: {
+        Row: {
+          created_at: string
+          id: string
+          nombre: string
+          predio_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          nombre: string
+          predio_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          nombre?: string
+          predio_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lotes_predio_id_fkey"
+            columns: ["predio_id"]
+            isOneToOne: false
+            referencedRelation: "predios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      predios: {
+        Row: {
+          area_ha: number | null
+          created_at: string
+          id: string
+          nombre: string
+          propietario: string | null
+        }
+        Insert: {
+          area_ha?: number | null
+          created_at?: string
+          id?: string
+          nombre: string
+          propietario?: string | null
+        }
+        Update: {
+          area_ha?: number | null
+          created_at?: string
+          id?: string
+          nombre?: string
+          propietario?: string | null
+        }
+        Relationships: []
+      }
+      produccion_huevos: {
+        Row: {
+          cantidad: number
+          created_at: string
+          created_by: string | null
+          fecha: string
+          id: string
+          predio_id: string | null
+        }
+        Insert: {
+          cantidad?: number
+          created_at?: string
+          created_by?: string | null
+          fecha?: string
+          id?: string
+          predio_id?: string | null
+        }
+        Update: {
+          cantidad?: number
+          created_at?: string
+          created_by?: string | null
+          fecha?: string
+          id?: string
+          predio_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produccion_huevos_predio_id_fkey"
+            columns: ["predio_id"]
+            isOneToOne: false
+            referencedRelation: "predios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "operario"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +327,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "operario"],
+    },
   },
 } as const
