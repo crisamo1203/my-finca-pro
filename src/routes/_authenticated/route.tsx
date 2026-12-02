@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { LayoutDashboard, Beef, ShoppingCart, Milk, TrendingUp, Syringe, Wallet, Moon, Sun, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Beef, ShoppingCart, Milk, TrendingUp, Syringe, Wallet, Users, Moon, Sun, LogOut, Menu, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRole, useTheme } from "@/lib/finca";
 
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/_authenticated")({
 const nav = [
   { to: "/dashboard", label: "Gerencia", icon: LayoutDashboard, ready: true },
   { to: "/inventario", label: "Inventario", icon: Beef, ready: true },
+  { to: "/usuarios", label: "Usuarios", icon: Users, ready: true, admin: true },
   { label: "Ventas", icon: ShoppingCart, admin: true },
   { label: "Producción", icon: Milk },
   { label: "Ceba (GMD)", icon: TrendingUp },
@@ -68,7 +69,7 @@ function Shell() {
           )}
         </nav>
         <div className="space-y-2 border-t border-sidebar-border p-3">
-          <p className="truncate px-2 text-xs text-muted-foreground">{me?.email} · {me?.role === "admin" ? "Administrador" : "Operario"}</p>
+          <p className="truncate px-2 text-xs text-muted-foreground">{me?.email} · {me?.role === "admin" ? "Administrador" : "Cliente"}</p>
           <button onClick={toggle} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 hover:bg-sidebar-accent">
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />} {dark ? "Modo claro" : "Modo oscuro"}
           </button>

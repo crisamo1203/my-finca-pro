@@ -7,10 +7,10 @@ export function useRole() {
     queryKey: ["my-role"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      if (!u.user) return { role: "operario" as const, email: "" };
+      if (!u.user) return { role: "cliente" as const, email: "" };
       const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id);
       const isAdmin = (data ?? []).some((r) => r.role === "admin");
-      return { role: isAdmin ? ("admin" as const) : ("operario" as const), email: u.user.email ?? "" };
+      return { role: isAdmin ? ("admin" as const) : ("cliente" as const), email: u.user.email ?? "" };
     },
   });
 }

@@ -16,9 +16,11 @@ export type Database = {
     Tables: {
       animales: {
         Row: {
+          cantidad: number
           codigo: string
           created_at: string
           created_by: string | null
+          es_lote: boolean
           especie: string
           estado: string
           fecha_nacimiento: string | null
@@ -33,9 +35,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          cantidad?: number
           codigo: string
           created_at?: string
           created_by?: string | null
+          es_lote?: boolean
           especie?: string
           estado?: string
           fecha_nacimiento?: string | null
@@ -49,9 +53,11 @@ export type Database = {
           sexo?: string | null
         }
         Update: {
+          cantidad?: number
           codigo?: string
           created_at?: string
           created_by?: string | null
+          es_lote?: boolean
           especie?: string
           estado?: string
           fecha_nacimiento?: string | null
@@ -206,7 +212,7 @@ export type Database = {
       is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "operario"
+      app_role: "admin" | "operario" | "cliente"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -334,7 +340,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "operario"],
+      app_role: ["admin", "operario", "cliente"],
     },
   },
 } as const
