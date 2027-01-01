@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 function safeNext(v: unknown): string {
@@ -30,6 +30,18 @@ function Login() {
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (active && data.session) {
+        navigate({ href: next, replace: true });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [navigate, next]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -42,30 +54,49 @@ function Login() {
 
   async function forgot() {
     if (!email) return setMsg("Escribe tu correo primero.");
-    await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/reset-password" });
+    await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password",
+    });
     setMsg("Si la cuenta existe, te enviamos un enlace para cambiar la contraseña.");
   }
 
-  // Already signed in (e.g. after Google redirect): continue.
-  supabase.auth.getSession().then(({ data }) => {
-    if (data.session) navigate({ href: next, replace: true });
-  });
-
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background p-6">
+    <main className="flex min-h-screen items-center justify-center bg-background p-6">
       <div className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-card p-6">
-        <h1 className="text-2xl font-semibold text-foreground">
-          Iniciar sesión
-        </h1>
+        <h1 className="text-2xl font-semibold text-foreground">Iniciar sesión</h1>
         <form onSubmit={submit} className="space-y-3">
-          <input className="w-full rounded-md border border-input bg-background px-3 py-2" type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className="w-full rounded-md border border-input bg-background px-3 py-2" type="password" placeholder="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
-          <button disabled={busy} className="w-full rounded-md bg-primary px-3 py-2 text-primary-foreground">
+          <input
+            className="w-full rounded-md border border-input bg-background px-3 py-2"
+            type="email"
+            placeholder="Correo"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            className="w-full rounded-md border border-input bg-background px-3 py-2"
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            minLength={6}
+          />
+          <button
+            disabled={busy}
+            className="w-full rounded-md bg-primary px-3 py-2 text-primary-foreground"
+          >
             Entrar
           </button>
         </form>
-        {msg && <p role="alert" className="text-sm text-muted-foreground">{msg}</p>}
-        <button onClick={forgot} className="text-sm text-muted-foreground underline">¿Olvidaste tu contraseña?</button>
+        {msg && (
+          <p role="alert" className="text-sm text-muted-foreground">
+            {msg}
+          </p>
+        )}
+        <button onClick={forgot} className="text-sm text-muted-foreground underline">
+          ¿Olvidaste tu contraseña?
+        </button>
       </div>
     </main>
   );

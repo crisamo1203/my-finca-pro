@@ -12,13 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedCebaRouteImport } from './routes/_authenticated/ceba'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated/gastos'
 import { Route as AuthenticatedInventarioRouteImport } from './routes/_authenticated/inventario'
+import { Route as AuthenticatedProduccionRouteImport } from './routes/_authenticated/produccion'
+import { Route as AuthenticatedSanidadRouteImport } from './routes/_authenticated/sanidad'
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as AuthenticatedVentasRouteImport } from './routes/_authenticated/ventas'
 import { Route as ApiPublicInviteOwnerRouteImport } from './routes/api/public/invite-owner'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,25 +37,24 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const AuthenticatedCebaRoute = AuthenticatedCebaRouteImport.update({
+  id: '/ceba',
+  path: '/ceba',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGastosRoute = AuthenticatedGastosRouteImport.update({
+  id: '/gastos',
+  path: '/gastos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedInventarioRoute = AuthenticatedInventarioRouteImport.update({
@@ -61,15 +62,25 @@ const AuthenticatedInventarioRoute = AuthenticatedInventarioRouteImport.update({
   path: '/inventario',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProduccionRoute = AuthenticatedProduccionRouteImport.update({
+  id: '/produccion',
+  path: '/produccion',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSanidadRoute = AuthenticatedSanidadRouteImport.update({
+  id: '/sanidad',
+  path: '/sanidad',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedUsuariosRoute = AuthenticatedUsuariosRouteImport.update({
   id: '/usuarios',
   path: '/usuarios',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedVentasRoute = AuthenticatedVentasRouteImport.update({
+  id: '/ventas',
+  path: '/ventas',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicInviteOwnerRoute = ApiPublicInviteOwnerRouteImport.update({
   id: '/api/public/invite-owner',
@@ -80,25 +91,29 @@ const ApiPublicInviteOwnerRoute = ApiPublicInviteOwnerRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/ceba': typeof AuthenticatedCebaRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/gastos': typeof AuthenticatedGastosRoute
   '/inventario': typeof AuthenticatedInventarioRoute
+  '/produccion': typeof AuthenticatedProduccionRoute
+  '/sanidad': typeof AuthenticatedSanidadRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/ventas': typeof AuthenticatedVentasRoute
   '/api/public/invite-owner': typeof ApiPublicInviteOwnerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/ceba': typeof AuthenticatedCebaRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/gastos': typeof AuthenticatedGastosRoute
   '/inventario': typeof AuthenticatedInventarioRoute
+  '/produccion': typeof AuthenticatedProduccionRoute
+  '/sanidad': typeof AuthenticatedSanidadRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/ventas': typeof AuthenticatedVentasRoute
   '/api/public/invite-owner': typeof ApiPublicInviteOwnerRoute
 }
 export interface FileRoutesById {
@@ -106,13 +121,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/_authenticated/ceba': typeof AuthenticatedCebaRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/gastos': typeof AuthenticatedGastosRoute
   '/_authenticated/inventario': typeof AuthenticatedInventarioRoute
+  '/_authenticated/produccion': typeof AuthenticatedProduccionRoute
+  '/_authenticated/sanidad': typeof AuthenticatedSanidadRoute
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/_authenticated/ventas': typeof AuthenticatedVentasRoute
   '/api/public/invite-owner': typeof ApiPublicInviteOwnerRoute
 }
 export interface FileRouteTypes {
@@ -120,38 +137,44 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
-    | '/mcp'
     | '/reset-password'
-    | '/.well-known/oauth-protected-resource'
+    | '/ceba'
     | '/dashboard'
+    | '/gastos'
     | '/inventario'
+    | '/produccion'
+    | '/sanidad'
     | '/usuarios'
-    | '/.lovable/oauth/consent'
+    | '/ventas'
     | '/api/public/invite-owner'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
-    | '/mcp'
     | '/reset-password'
-    | '/.well-known/oauth-protected-resource'
+    | '/ceba'
     | '/dashboard'
+    | '/gastos'
     | '/inventario'
+    | '/produccion'
+    | '/sanidad'
     | '/usuarios'
-    | '/.lovable/oauth/consent'
+    | '/ventas'
     | '/api/public/invite-owner'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/login'
-    | '/mcp'
     | '/reset-password'
-    | '/.well-known/oauth-protected-resource'
+    | '/_authenticated/ceba'
     | '/_authenticated/dashboard'
+    | '/_authenticated/gastos'
     | '/_authenticated/inventario'
+    | '/_authenticated/produccion'
+    | '/_authenticated/sanidad'
     | '/_authenticated/usuarios'
-    | '/.lovable/oauth/consent'
+    | '/_authenticated/ventas'
     | '/api/public/invite-owner'
   fileRoutesById: FileRoutesById
 }
@@ -159,10 +182,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
-  McpRoute: typeof McpRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicInviteOwnerRoute: typeof ApiPublicInviteOwnerRoute
 }
 
@@ -189,13 +209,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -203,18 +216,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/ceba': {
+      id: '/_authenticated/ceba'
+      path: '/ceba'
+      fullPath: '/ceba'
+      preLoaderRoute: typeof AuthenticatedCebaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/gastos': {
+      id: '/_authenticated/gastos'
+      path: '/gastos'
+      fullPath: '/gastos'
+      preLoaderRoute: typeof AuthenticatedGastosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/inventario': {
@@ -224,6 +244,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventarioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/produccion': {
+      id: '/_authenticated/produccion'
+      path: '/produccion'
+      fullPath: '/produccion'
+      preLoaderRoute: typeof AuthenticatedProduccionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sanidad': {
+      id: '/_authenticated/sanidad'
+      path: '/sanidad'
+      fullPath: '/sanidad'
+      preLoaderRoute: typeof AuthenticatedSanidadRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/usuarios': {
       id: '/_authenticated/usuarios'
       path: '/usuarios'
@@ -231,12 +265,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsuariosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/ventas': {
+      id: '/_authenticated/ventas'
+      path: '/ventas'
+      fullPath: '/ventas'
+      preLoaderRoute: typeof AuthenticatedVentasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/invite-owner': {
       id: '/api/public/invite-owner'
@@ -249,15 +283,25 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCebaRoute: typeof AuthenticatedCebaRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedGastosRoute: typeof AuthenticatedGastosRoute
   AuthenticatedInventarioRoute: typeof AuthenticatedInventarioRoute
+  AuthenticatedProduccionRoute: typeof AuthenticatedProduccionRoute
+  AuthenticatedSanidadRoute: typeof AuthenticatedSanidadRoute
   AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
+  AuthenticatedVentasRoute: typeof AuthenticatedVentasRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCebaRoute: AuthenticatedCebaRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedGastosRoute: AuthenticatedGastosRoute,
   AuthenticatedInventarioRoute: AuthenticatedInventarioRoute,
+  AuthenticatedProduccionRoute: AuthenticatedProduccionRoute,
+  AuthenticatedSanidadRoute: AuthenticatedSanidadRoute,
   AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
+  AuthenticatedVentasRoute: AuthenticatedVentasRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -267,11 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LoginRoute: LoginRoute,
-  McpRoute: McpRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  Char91DotwellKnownChar93OauthProtectedResourceRoute:
-    Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicInviteOwnerRoute: ApiPublicInviteOwnerRoute,
 }
 export const routeTree = rootRouteImport
